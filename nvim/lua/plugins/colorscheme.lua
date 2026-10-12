@@ -6,7 +6,7 @@ return {
     priority = 1000,
     config = function()
       vim.g.everforest_background = "hard"
-      vim.o.background = "light"
+      vim.o.background = "dark"
       vim.cmd.colorscheme("everforest")
     end,
   },
