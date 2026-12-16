@@ -38,7 +38,7 @@ local function on_attach(client, bufnr)
   map("n", "K", vim.lsp.buf.hover, "Hover")
   map("n", "gK", vim.lsp.buf.signature_help, "Signature Help")
   map("i", "<C-k>", vim.lsp.buf.signature_help, "Signature Help")
-  map({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, "Code Action")
+  map({ "n", "x" }, "<leader>ca", vim.lsp.buf.code_action, "Code Action")
   map("n", "<leader>cr", vim.lsp.buf.rename, "Rename")
   map("n", "gD", vim.lsp.buf.declaration, "Go to Declaration")
 

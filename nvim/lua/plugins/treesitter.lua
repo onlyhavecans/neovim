@@ -75,44 +75,39 @@ return {
     branch = "main",
     event = { "BufReadPre", "BufNewFile" },
     config = function()
-      require("nvim-treesitter-textobjects").setup({
-        select = {
-          lookahead = true,
-          keymaps = {
-            ["af"] = { query = "@function.outer", desc = "outer function" },
-            ["if"] = { query = "@function.inner", desc = "inner function" },
-            ["ac"] = { query = "@class.outer", desc = "outer class" },
-            ["ic"] = { query = "@class.inner", desc = "inner class" },
-            ["aa"] = { query = "@parameter.outer", desc = "outer argument" },
-            ["ia"] = { query = "@parameter.inner", desc = "inner argument" },
-            ["ao"] = { query = "@block.outer", desc = "outer block" },
-            ["io"] = { query = "@block.inner", desc = "inner block" },
-          },
-        },
-        move = {
-          set_jumps = true,
-          goto_next_start = {
-            ["]f"] = { query = "@function.outer", desc = "Next function" },
-          },
-          goto_next_end = {
-            ["]F"] = { query = "@function.outer", desc = "Next function end" },
-          },
-          goto_previous_start = {
-            ["[f"] = { query = "@function.outer", desc = "Prev function" },
-          },
-          goto_previous_end = {
-            ["[F"] = { query = "@function.outer", desc = "Prev function end" },
-          },
-        },
-        swap = {
-          swap_next = {
-            ["<leader>cs"] = { query = "@parameter.inner", desc = "Swap next param" },
-          },
-          swap_previous = {
-            ["<leader>cS"] = { query = "@parameter.inner", desc = "Swap prev param" },
-          },
-        },
-      })
+      require("nvim-treesitter-textobjects").setup({ select = { lookahead = true } })
+
+      local map = vim.keymap.set
+      local select = require("nvim-treesitter-textobjects.select")
+      local move = require("nvim-treesitter-textobjects.move")
+      local swap = require("nvim-treesitter-textobjects.swap")
+
+      for key, obj in pairs({ f = "function", c = "class", a = "parameter", o = "block" }) do
+        map({ "x", "o" }, "a" .. key, function()
+          select.select_textobject("@" .. obj .. ".outer", "textobjects")
+        end, { desc = "outer " .. obj })
+        map({ "x", "o" }, "i" .. key, function()
+          select.select_textobject("@" .. obj .. ".inner", "textobjects")
+        end, { desc = "inner " .. obj })
+      end
+
+      for key, spec in pairs({
+        ["]f"] = { move.goto_next_start, "Next function" },
+        ["]F"] = { move.goto_next_end, "Next function end" },
+        ["[f"] = { move.goto_previous_start, "Prev function" },
+        ["[F"] = { move.goto_previous_end, "Prev function end" },
+      }) do
+        map({ "n", "x", "o" }, key, function()
+          spec[1]("@function.outer", "textobjects")
+        end, { desc = spec[2] })
+      end
+
+      map("n", "<leader>cs", function()
+        swap.swap_next("@parameter.inner")
+      end, { desc = "Swap next param" })
+      map("n", "<leader>cS", function()
+        swap.swap_previous("@parameter.inner")
+      end, { desc = "Swap prev param" })
     end,
   },
 }

@@ -15,7 +15,7 @@ Hi! I'm a squirrel and I use Neovim all day so I have quite the setup squirreled
 
 - Fast startup, navigation, and editing
 - All keymaps registered with Which-Key for discoverability
-- Polished UI: statusline, bufferline, dashboard, navigation tree
+- Polished UI: statusline, bufferline, dashboard, file explorer
 - Full Treesitter & LSP coverage for languages I use
 - Complete git integration
 - Formatters and linters where needed
@@ -29,12 +29,11 @@ Hi! I'm a squirrel and I use Neovim all day so I have quite the setup squirreled
 
 ## Requirements
 
-- Neovim 0.11+
+- Neovim 0.12+
 - External tools (not managed by Neovim):
   - LSP servers: lua\_ls, luau\_lsp, gopls, rust\_analyzer, basedpyright, ruff, etc.
   - Formatters: stylua, gofmt, prettier, shfmt, etc.
   - Linters: shellcheck, golangci-lint, yamllint, etc.
-  - Debug adapters: delve, debugpy, codelldb
   - Utilities: ripgrep, fzf, fd
 
 ## Structure
@@ -48,7 +47,6 @@ nvim/
 │   └── plugins/             # Plugin specs (lazy.nvim)
 │       └── lang/            # Language-specific plugins
 ├── after/ftplugin/          # Filetype-specific settings
-├── luau/                    # Luau type definitions (Noctalia plugin API)
 └── snippets/                # Custom snippets
 
 home/bin/                    # Helper scripts
@@ -60,7 +58,6 @@ Small utilities in `home/bin/` that complement this setup:
 
 | Script    | Purpose                                        |
 | ---       | ---                                            |
-| neovenv   | Build & upgrade Neovim's dedicated Python venv |
 | ngchanged | Open all uncommitted changed files             |
 | ngreview  | Open all changed files in current branch       |
 

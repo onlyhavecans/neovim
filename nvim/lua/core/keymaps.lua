@@ -6,7 +6,7 @@ local map = vim.keymap.set
 map("i", "jj", "<Esc>", { desc = "Escape" })
 
 -- Don't yank on paste in visual mode
-map("v", "p", "P", { desc = "Paste without yanking" })
+map("x", "p", "P", { desc = "Paste without yanking" })
 
 -- Quit all without saving
 map("n", "XX", ":qall!<CR>", { desc = "Quit all without saving" })
@@ -19,11 +19,15 @@ map({ "n", "x" }, "j", "v:count == 0 ? 'gj' : 'j'", { expr = true, silent = true
 map({ "n", "x" }, "k", "v:count == 0 ? 'gk' : 'k'", { expr = true, silent = true, desc = "Up" })
 
 -- Better indenting (stay in visual mode)
-map("v", "<", "<gv", { desc = "Indent left" })
-map("v", ">", ">gv", { desc = "Indent right" })
+map("x", "<", "<gv", { desc = "Indent left" })
+map("x", ">", ">gv", { desc = "Indent right" })
 
--- Clear search highlight
-map("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlight" })
+-- Clear search highlight and multicursors (<C-l> is used for tmux navigation)
+local mcursor_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+map("n", "<Esc>", function()
+  vim.cmd.nohlsearch()
+  vim.api.nvim_buf_clear_namespace(0, mcursor_ns, 0, -1)
+end, { desc = "Clear search highlight and multicursors" })
 
 -- Quickfix navigation
 map("n", "[q", "<cmd>cprev<cr>", { desc = "Prev quickfix" })
@@ -57,25 +61,24 @@ map("n", "<leader>fn", "<cmd>enew<cr>", { desc = "New file" })
 -- Terminal escape
 map("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
 
--- Entire buffer textobject (ag/ig)
-map({ "x", "o" }, "ag", function()
-  vim.cmd("normal! ggVG")
-end, { desc = "Entire buffer" })
-map({ "x", "o" }, "ig", function()
-  vim.cmd("normal! ggVG")
-end, { desc = "Entire buffer" })
-
 -- Toggle wrap mode
 map("n", "<leader>uw", "<cmd>Wrap<cr>", { desc = "Enable wrap mode" })
 
 -- Toggle inline diagnostics
+local virtual_text = true
 map("n", "<leader>ud", function()
   local current = vim.diagnostic.config().virtual_text
-  vim.diagnostic.config({ virtual_text = not current })
+  virtual_text = current or virtual_text -- keep the style table for the next toggle
+  vim.diagnostic.config({ virtual_text = not current and virtual_text })
 end, { desc = "Toggle inline diagnostics" })
 
 -- Straighten quotes
 map("n", "<leader>cq", "<cmd>StraightenQuotes<cr>", { desc = "Straighten quotes" })
+
+-- Remove built-in gr* maps so `gr` (references) does not wait for timeoutlen
+for _, lhs in ipairs({ "grn", "gra", "grr", "gri", "grt", "grx" }) do
+  pcall(vim.keymap.del, { "n", "x" }, lhs)
+end
 
 -- Neovim meta commands (<leader>n)
 map("n", "<leader>nl", "<cmd>Lazy<cr>", { desc = "Lazy" })

@@ -19,12 +19,12 @@ return {
       -- Set manual Ansible whole file commands
       vim.api.nvim_create_user_command(
         "AnsibleDecryptFile",
-        "!ansible-vault decrypt %",
+        "!ansible-vault decrypt %:S",
         { bang = true, desc = "Decrypt Ansible Vault" }
       )
       vim.api.nvim_create_user_command(
         "AnsibleEncryptFile",
-        "!ansible-vault encrypt <args> %",
+        "!ansible-vault encrypt <args> %:S",
         { bang = true, nargs = "?", desc = "Encrypt Ansible Vault" }
       )
     end,

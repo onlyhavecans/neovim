@@ -56,15 +56,16 @@ return {
         end,
         desc = "Decrement",
       },
+      -- g<C-a> stays free for the built-in multicursor counter
       {
-        "g<C-a>",
+        "<leader>c<C-a>",
         function()
           require("dial.map").manipulate("increment", "gnormal")
         end,
         desc = "Increment (sequence)",
       },
       {
-        "g<C-x>",
+        "<leader>c<C-x>",
         function()
           require("dial.map").manipulate("decrement", "gnormal")
         end,
@@ -115,9 +116,9 @@ return {
       {
         "<leader>sr",
         function()
-          require("grug-far").open({ prefills = { search = vim.fn.expand("<cword>") } })
+          require("grug-far").with_visual_selection()
         end,
-        mode = "v",
+        mode = "x",
         desc = "Search and replace (selection)",
       },
     },

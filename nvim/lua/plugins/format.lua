@@ -11,7 +11,7 @@ return {
         function()
           require("conform").format({ async = true, lsp_format = "fallback" })
         end,
-        mode = { "n", "v" },
+        mode = { "n", "x" },
         desc = "Format buffer",
       },
       {
@@ -35,11 +35,9 @@ return {
         luau = { "stylua" },
         markdown = { "markdownlint-cli2" },
         nix = { "nixfmt" },
-        nomad = { "nomad_fmt" },
         python = { "ruff_format", "ruff_organize_imports" },
         sh = { "shfmt" },
         terraform = { "terraform_fmt" },
-        tf = { "terraform_fmt" },
         toml = { "tombi" },
         typescript = { "prettier" },
         typescriptreact = { "prettier" },

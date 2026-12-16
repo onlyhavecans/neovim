@@ -7,6 +7,6 @@ git log --name-only --pretty="" origin..HEAD |
   sort -u |
   sed "s#.*#$top_level/&#" |
   tr '\n' '\0' |
-  xargs -0 realpath -s --relative-to="$PWD" -- |
+  xargs -0r realpath -s --relative-to="$PWD" -- |
   tr '\n' '\0' |
-  xargs -0 nvim --
+  xargs -0r nvim --

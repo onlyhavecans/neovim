@@ -1,4 +1,4 @@
--- Colorscheme: Everforest Light Hard (see the dotfiles castle, docs/everforest.md)
+-- Colorscheme: Everforest Dark Hard (see the dotfiles castle, docs/everforest.md)
 return {
   {
     "sainnhe/everforest",

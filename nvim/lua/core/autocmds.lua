@@ -4,10 +4,6 @@ local au = vim.api.nvim_create_autocmd
 local augroup = vim.api.nvim_create_augroup
 
 --
--- Filetype-specific settings
---
-
---
 -- Terminal settings
 --
 au("TermOpen", {
@@ -24,7 +20,7 @@ au("TextYankPost", {
   group = augroup("highlight_yank", { clear = true }),
   desc = "Highlight when yanking text",
   callback = function()
-    vim.hl.on_yank({ higroup = "IncSearch", timeout = 150 })
+    vim.hl.hl_op({ higroup = "Visual", timeout = 150 })
   end,
 })
 
@@ -140,23 +136,19 @@ local straightenQuotes = function()
     ["\194\160"] = " ", -- Non-breaking space
   }
 
+  local count = 0
   local lines = vim.api.nvim_buf_get_lines(0, 0, -1, false)
   for i, line in ipairs(lines) do
     for non_ascii, ascii in pairs(replacements) do
-      line = line:gsub(non_ascii, ascii)
+      local n
+      line, n = line:gsub(non_ascii, ascii)
+      count = count + n
     end
     lines[i] = line
   end
 
   vim.api.nvim_buf_set_lines(0, 0, -1, false, lines)
   vim.fn.setpos(".", cursor_pos)
-
-  local count = 0
-  for _, line in ipairs(lines) do
-    for non_ascii, _ in pairs(replacements) do
-      count = count + select(2, line:gsub(non_ascii, ""))
-    end
-  end
 
   vim.api.nvim_echo({ { string.format("Straightened %d quotes and punctuation marks", count), "Normal" } }, false, {})
 end

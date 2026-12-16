@@ -20,10 +20,8 @@ return {
         go = { "golangcilint" },
         markdown = { "markdownlint-cli2" },
         nix = { "statix", "deadnix" },
-        psql = { "sqlfluff" },
         sh = { "shellcheck" },
         terraform = { "tflint" },
-        tf = { "tflint" },
         yaml = { "yamllint" },
         fish = { "fish" },
       }

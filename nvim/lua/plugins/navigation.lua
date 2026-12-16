@@ -6,9 +6,9 @@ return {
     "ibhagwan/fzf-lua",
     dependencies = { "nvim-tree/nvim-web-devicons" },
     cmd = "FzfLua",
+    event = "VeryLazy", -- registers vim.ui.select before first use
     ---@module "fzf-lua"
     ---@type fzf-lua.Config|{}
-    ---@diagnostics disable: missing-fields
     opts = {
       -- Use profile with centered titles
       "default-title",
@@ -28,7 +28,6 @@ return {
         },
       },
     },
-    ---@diagnostics enable: missing-fields
     config = function(_, opts)
       require("fzf-lua").setup(opts)
     end,
@@ -88,7 +87,7 @@ return {
     cmd = "Yazi",
     keys = {
       { "<leader>E", "<cmd>Yazi cwd<cr>", desc = "Open Yazi in CWD" },
-      { "<leader>e", mode = { "n", "v" }, "<cmd>Yazi<cr>", desc = "Reveal in Yazi" },
+      { "<leader>e", mode = { "n", "x" }, "<cmd>Yazi<cr>", desc = "Reveal in Yazi" },
       { "<c-up>", "<cmd>Yazi toggle<cr>", desc = "Resume last yazi session" },
     },
   },
