@@ -4,6 +4,10 @@ vim.filetype.add({
   extension = {
     ["nsp"] = "json",
     ["tin"] = "tt",
+    ["j2"] = "jinja",
+    -- OpenTofu uses the terraform filetypes (parser, LSP and tools key on them)
+    ["tofu"] = "terraform",
+    ["tofuvars"] = "terraform-vars",
   },
   filename = {
     [".envrc"] = "bash",

@@ -3,9 +3,6 @@
 return {
   {
     "saghen/blink.cmp",
-    dependencies = {
-      "rafamadriz/friendly-snippets",
-    },
     version = "*", -- use latest release
     event = "InsertEnter",
     opts = {

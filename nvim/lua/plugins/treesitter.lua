@@ -1,71 +1,85 @@
--- Treesitter configuration (nvim 0.12, post-archive)
+-- Treesitter configuration
 
 return {
   {
-    "romus204/tree-sitter-manager.nvim",
-    lazy = false,
+    "nvim-treesitter/nvim-treesitter",
+    lazy = false, -- does not support lazy-loading
+    build = ":TSUpdate",
     config = function()
-      require("tree-sitter-manager").setup({
-        -- Install missing parsers automatically when opening a file
-        auto_install = true,
-        highlight = true,
-        ensure_installed = {
-          -- Shell
-          "bash",
-          "vim",
-          "vimdoc",
-          "regex",
-          "diff",
-          "fish",
+      local ts = require("nvim-treesitter")
 
-          -- Git
-          "git_config",
-          "git_rebase",
-          "gitattributes",
-          "gitcommit",
-          "gitignore",
+      ts.install({
+        -- Shell
+        "bash",
+        "vim",
+        "vimdoc",
+        "regex",
+        "diff",
+        "fish",
 
-          -- Web
-          "html",
-          "css",
-          "javascript",
-          "typescript",
+        -- Git
+        "git_config",
+        "git_rebase",
+        "gitattributes",
+        "gitcommit",
+        "gitignore",
 
-          -- Data & Config
-          "desktop",
-          "json",
-          "json5",
-          "toml",
-          "xml",
-          "yaml",
+        -- Web
+        "html",
+        "css",
+        "javascript",
+        "typescript",
 
-          -- Programming languages
-          "c",
-          "cpp",
-          "lua",
-          "luau",
-          "python",
-          "go",
-          "gomod",
-          "gosum",
-          "gowork",
-          "rust",
-          "jinja",
+        -- Data & Config
+        "desktop",
+        "json",
+        "json5",
+        "toml",
+        "xml",
+        "yaml",
 
-          -- Infrastructure
-          "hcl",
-          "terraform",
-          "nix",
-          "dockerfile",
-          "make",
-          "ssh_config",
+        -- Programming languages
+        "c",
+        "cpp",
+        "lua",
+        "luau",
+        "python",
+        "go",
+        "gomod",
+        "gosum",
+        "gowork",
+        "rust",
+        "jinja",
 
-          -- Other
-          "markdown",
-          "markdown_inline",
-          "sql",
-          "just",
-        },
+        -- Infrastructure
+        "hcl",
+        "terraform",
+        "nix",
+        "dockerfile",
+        "make",
+        "ssh_config",
+
+        -- Other
+        "markdown",
+        "markdown_inline",
+        "sql",
+        "just",
+      })
+
+      vim.api.nvim_create_autocmd("FileType", {
+        group = vim.api.nvim_create_augroup("treesitter_start", { clear = true }),
+        desc = "Start treesitter, install a missing parser first",
+        callback = function(ev)
+          local lang = vim.treesitter.language.get_lang(ev.match)
+          if pcall(vim.treesitter.start, ev.buf, lang) then
+            return
+          end
+          if vim.list_contains(ts.get_available(), lang) then
+            ts.install(lang):await(function()
+              pcall(vim.treesitter.start, ev.buf, lang)
+            end)
+          end
+        end,
       })
     end,
   },

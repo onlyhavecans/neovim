@@ -23,12 +23,4 @@ return {
       },
     },
   },
-
-  -- fidget.nvim for LSP progress indicators
-  {
-    "j-hui/fidget.nvim",
-    event = { "BufReadPre", "BufNewFile" },
-    -- event = "LspAttach",
-    opts = {},
-  },
 }

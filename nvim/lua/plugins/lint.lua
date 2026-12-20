@@ -11,7 +11,6 @@ return {
       mdl.args = vim.list_extend({ "--config", vim.fn.expand("~/.config/markdownlint-cli2.yaml") }, mdl.args or {})
 
       lint.linters_by_ft = {
-        ansible = { "ansible_lint" },
         dockerfile = { "hadolint" },
         javascript = { "eslint" },
         javascriptreact = { "eslint" },

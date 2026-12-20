@@ -158,8 +158,11 @@ return {
     },
   },
 
-  -- Terraform
-  terraformls = {},
+  -- OpenTofu
+  tofu_ls = {},
+
+  -- Ansible (runs ansible-lint itself)
+  ansiblels = {},
 
   -- YAML
   yamlls = {

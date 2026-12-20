@@ -1,22 +1,6 @@
 -- Markdown and writing support
 
 return {
-  -- Twilight - dim inactive code
-  {
-    "folke/twilight.nvim",
-    lazy = true,
-    cmd = { "Twilight", "TwilightEnable", "TwilightDisable" },
-    opts = {
-      dimming = {
-        alpha = 0.25,
-        color = { "Normal", "#ffffff" },
-        term_bg = "#000000",
-        inactive = false,
-      },
-      context = 2,
-    },
-  },
-
   -- Zen mode - distraction-free writing
   {
     "folke/zen-mode.nvim",
